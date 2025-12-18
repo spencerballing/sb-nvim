@@ -1,0 +1,7 @@
+sessions
+.DS_Store
+sessions*
+snips
+autoload
+.env
+plugin/packer_compiled.lua
