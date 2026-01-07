@@ -36,6 +36,18 @@ set nobackup
 set nowritebackup
 set updatetime=300          " Faster completion
 set signcolumn=yes          " Always show sign column (for diagnostics)
+set autoread                " Auto-reload files changed outside vim
+
+" Auto-reload files changed externally
+augroup AutoReload
+  autocmd!
+  " Check for file changes on various events
+  autocmd FocusGained,BufEnter,CursorHold,CursorHoldI * checktime
+  " Also check when moving cursor (but with throttling via updatetime)
+  autocmd CursorMoved,CursorMovedI * silent! checktime
+  " Notification when file is auto-reloaded
+  autocmd FileChangedShellPost * echohl WarningMsg | echo "File changed on disk. Buffer reloaded." | echohl None
+augroup END
 
 " ===================================================================
 " THEME
@@ -71,6 +83,15 @@ let NERDTreeShowHidden=1           " Show hidden files
 let NERDTreeMinimalUI=1            " Minimal UI
 let NERDTreeDirArrows=1            " Use arrows instead of + and ~
 let NERDTreeIgnore=['\.git$', '\.DS_Store$', 'node_modules']
+let NERDTreeAutoRefresh=1          " Auto-refresh when files change
+let NERDTreeCascadeOpenSingleChildDir=1
+
+" Auto-refresh NERDTree when entering it or when files change
+augroup NERDTreeAutoRefresh
+  autocmd!
+  autocmd BufEnter NERD_tree_* silent! :NERDTreeRefreshRoot
+  autocmd FocusGained * if exists("t:NERDTreeBufName") && bufwinnr(t:NERDTreeBufName) != -1 | NERDTreeRefreshRoot | endif
+augroup END
 
 " ===================================================================
 " NATIVE LSP & COMPLETION SETUP
@@ -191,6 +212,36 @@ map <Leader>q :BD<CR>
 if executable('ag')
   let g:ackprg = 'ag --vimgrep'
 endif
+
+" ===================================================================
+" MARKDOWN PREVIEW
+" ===================================================================
+
+" markdown-preview.nvim configuration
+let g:mkdp_auto_start = 0                      " Don't auto-start preview
+let g:mkdp_auto_close = 1                      " Auto-close preview when changing buffers
+let g:mkdp_refresh_slow = 0                    " Refresh on typing (0) or save (1)
+let g:mkdp_command_for_global = 0              " Only available for markdown files
+let g:mkdp_open_to_the_world = 0               " Only accessible from localhost
+let g:mkdp_browser = ''                        " Use system default browser
+let g:mkdp_preview_options = {
+    \ 'mkit': {},
+    \ 'katex': {},
+    \ 'uml': {},
+    \ 'maid': {},
+    \ 'disable_sync_scroll': 0,
+    \ 'sync_scroll_type': 'middle',
+    \ 'hide_yaml_meta': 1,
+    \ 'sequence_diagrams': {},
+    \ 'flowchart_diagrams': {},
+    \ 'content_editable': v:false,
+    \ 'disable_filename': 0,
+    \ 'toc': {}
+    \ }
+
+" Markdown preview keybindings
+nnoremap <Leader>mp :MarkdownPreviewToggle<CR>
+nnoremap <Leader>ms :MarkdownPreviewStop<CR>
 
 function! Filename()
   return expand('%')

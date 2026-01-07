@@ -19,6 +19,7 @@ A streamlined Neovim configuration with native LSP, Tree-sitter syntax highlight
 - **FZF Integration** - Fuzzy file finder and ripgrep text search
 - **Git Integration** - vim-fugitive for Git operations
 - **GitHub Copilot** - AI pair programming assistant
+- **Markdown Preview** - Live browser preview with real-time updates
 - **Tmux Integration** - Seamless navigation between Vim and Tmux panes
 
 ## Quick Start
@@ -130,6 +131,21 @@ The install script automatically installs:
 - `gbc` - Toggle block comment (normal mode)
 - `gc` - Toggle comment (visual mode)
 - `gb` - Toggle block comment (visual mode)
+
+### Markdown Preview
+- `<Leader>mp` (Space+mp) - Toggle markdown preview in browser
+- `<Leader>ms` (Space+ms) - Stop markdown preview
+- `:MarkdownPreview` - Start preview
+- `:MarkdownPreviewStop` - Stop preview
+- `:MarkdownPreviewToggle` - Toggle preview
+
+**Features:**
+- Live preview with real-time updates as you type
+- Synchronized scrolling with cursor position
+- GitHub-flavored markdown support
+- Math rendering (KaTeX)
+- Mermaid diagrams, flowcharts, sequence diagrams
+- Auto-closes when switching buffers
 
 ## Tmux Keybindings
 
@@ -264,6 +280,13 @@ This will remove:
 1. Verify installation: `which fzf ag`
 2. Test commands: `:Files` `:Ag` `:Buffers`
 
+### Markdown Preview not working
+
+1. Ensure the plugin is installed: `:PlugInstall`
+2. Build the preview server: `:call mkdp#util#install()`
+3. Check if Node.js is installed: `which node`
+4. Open a markdown file and try: `:MarkdownPreview`
+
 ## Plugin Credits
 
 - [vim-plug](https://github.com/junegunn/vim-plug) - Plugin manager
@@ -275,4 +298,5 @@ This will remove:
 - [nvim-autopairs](https://github.com/windwp/nvim-autopairs) - Auto-pairing
 - [fzf.vim](https://github.com/junegunn/fzf.vim) - Fuzzy finder
 - [vim-fugitive](https://github.com/tpope/vim-fugitive) - Git integration
+- [markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim) - Markdown preview
 - [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator) - Tmux/Vim navigation
